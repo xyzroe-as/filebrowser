@@ -4,7 +4,7 @@
 
 > [!WARNING]
 >
-> **Upstream File Browser is archived on 2026-09-01** and receives no further releases or fixes. **This fork ([xyzroe/filebrowser](https://github.com/xyzroe/filebrowser)) continues development past that date.** For the known unaddressed security issue and hardening guidance, read the [README](../README.md#security).
+> **Upstream File Browser is archived on 2026-09-01** and receives no further releases or fixes. **This fork ([xyzroe-as/filebrowser](https://github.com/xyzroe-as/filebrowser)) continues development past that date.** For the known unaddressed security issue and hardening guidance, read the [README](../README.md#security).
 
 File Browser provides a file managing interface within a specified directory and it can be used to upload, delete, preview and edit your files. It is a **create-your-own-cloud**-kind of software where you can just install it on your server, direct it to a path and access your files through a nice web interface.
 

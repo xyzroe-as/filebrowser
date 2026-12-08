@@ -4,7 +4,7 @@ File Browser is a single binary and can be used as standalone executable. Howeve
 
 ## Binary
 
-The quickest and easiest way to install File Browser is to download the binary from the [releases page](https://github.com/xyzroe/filebrowser/releases) for your platform.
+The quickest and easiest way to install File Browser is to download the binary from the [releases page](https://github.com/xyzroe-as/filebrowser/releases) for your platform.
 
 ### Unix
 
@@ -15,7 +15,7 @@ filebrowser -r /path/to/your/files
 
 > [!NOTE]
 >
-> This installer script fetches upstream File Browser releases, not this fork's. Download the binary for your platform from [this fork's releases page](https://github.com/xyzroe/filebrowser/releases) instead.
+> This installer script fetches upstream File Browser releases, not this fork's. Download the binary for your platform from [this fork's releases page](https://github.com/xyzroe-as/filebrowser/releases) instead.
 
 ### Windows
 
@@ -26,13 +26,13 @@ filebrowser -r /path/to/your/files
 
 > [!NOTE]
 >
-> This installer script fetches upstream File Browser releases, not this fork's. Download the binary for your platform from [this fork's releases page](https://github.com/xyzroe/filebrowser/releases) instead.
+> This installer script fetches upstream File Browser releases, not this fork's. Download the binary for your platform from [this fork's releases page](https://github.com/xyzroe-as/filebrowser/releases) instead.
 
 File Browser is now up and running. Read the ["First Boot"](#first-boot) section for more information.
 
 ## Docker
 
-File Browser is available as two different Docker images, which can be found on [GitHub Container Registry](https://github.com/xyzroe/filebrowser/pkgs/container/filebrowser): a [bare Alpine image](#bare-alpine-image) and an [S6 Overlay image](#s6-overlay-image).
+File Browser is available as two different Docker images, which can be found on [GitHub Container Registry](https://github.com/xyzroe-as/filebrowser/pkgs/container/filebrowser): a [bare Alpine image](#bare-alpine-image) and an [S6 Overlay image](#s6-overlay-image).
 
 ### Bare Alpine Image
 
@@ -42,7 +42,7 @@ docker run \
     -v filebrowser_database:/database \
     -v filebrowser_config:/config \
     -p 8080:80 \
-    ghcr.io/xyzroe/filebrowser
+    ghcr.io/xyzroe-as/filebrowser
 ```
 
 Where `filebrowser_data`, `filebrowser_database` and `filebrowser_config` are Docker [volumes](https://docs.docker.com/engine/storage/volumes/), where the data, database and configuration will be stored, respectively. The default configuration and database will be automatically initialized.
@@ -67,7 +67,7 @@ docker run \
     -e PUID=$(id -u) \
     -e PGID=$(id -g) \
     -p 8080:80 \
-    ghcr.io/xyzroe/filebrowser:s6
+    ghcr.io/xyzroe-as/filebrowser:s6
 ```
 
 Where:

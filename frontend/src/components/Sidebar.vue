@@ -115,7 +115,7 @@
           v-else
           rel="noopener noreferrer"
           target="_blank"
-          href="https://github.com/xyzroe/filebrowser"
+          href="https://github.com/xyzroe-as/filebrowser"
           >File Browser</a
         >
         <span> {{ " " }} {{ version }}</span>

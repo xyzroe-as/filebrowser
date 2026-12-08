@@ -1,6 +1,6 @@
 > [!WARNING]
 > 
-> **Upstream File Browser is archived on 2026-09-01** and receives no further releases or fixes. **This fork ([xyzroe/filebrowser](https://github.com/xyzroe/filebrowser)) continues development past that date** with additional features and a fix for one of upstream's two unaddressed security issues (see [Security](#security) below).
+> **Upstream File Browser is archived on 2026-09-01** and receives no further releases or fixes. **This fork ([xyzroe-as/filebrowser](https://github.com/xyzroe-as/filebrowser)) continues development past that date** with additional features and a fix for one of upstream's two unaddressed security issues (see [Security](#security) below).
 
 <p align="center">
   <img src="./branding/banner.png" width="550"/>
@@ -16,7 +16,7 @@ File Browser provides a file managing interface within a specified directory and
 - **Admin-configurable restrictions**, applied to non-admin users only (admins always retain full access): disable copying, whole-directory/archive downloads, multi-selection, creating new files from the UI, the built-in text editor, and the Help button. See [`docs/access-restrictions.md`](docs/access-restrictions.md).
 - **JWT/session security fix.** Logout, password changes, and permission changes now immediately invalidate previously issued tokens, and the default session lifetime is 30 minutes instead of 2 hours (see [Security](#security)).
 - **Simplified Profile Settings**: only the language selector is user-configurable; hide-dotfiles and single-click-to-open are always on for every user.
-- **Docker images published to `ghcr.io/xyzroe/filebrowser`** (GitHub Container Registry) instead of the upstream Docker Hub org, built automatically on every tagged release via GitHub Actions.
+- **Docker images published to `ghcr.io/xyzroe-as/filebrowser`** (GitHub Container Registry) instead of the upstream Docker Hub org, built automatically on every tagged release via GitHub Actions.
 
 ## Security
 
@@ -41,10 +41,10 @@ Documentation on how to install, configure, and build this project lives in [`do
 
 ## Docker
 
-Images for this fork are published to [`ghcr.io/xyzroe/filebrowser`](https://github.com/xyzroe/filebrowser/pkgs/container/filebrowser) on every tagged release:
+Images for this fork are published to [`ghcr.io/xyzroe-as/filebrowser`](https://github.com/xyzroe-as/filebrowser/pkgs/container/filebrowser) on every tagged release:
 
 ```sh
-docker pull ghcr.io/xyzroe/filebrowser:latest
+docker pull ghcr.io/xyzroe-as/filebrowser:latest
 ```
 
 See [`docs/installation.md`](docs/installation.md) for volume layout and the S6-overlay image, and [`docs/access-restrictions.md`](docs/access-restrictions.md) for this fork's additional configuration flags.

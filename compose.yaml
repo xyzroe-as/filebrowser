@@ -1,7 +1,7 @@
 services:
   filebrowser:
     container_name: filebrowser
-    image: ghcr.io/xyzroe/filebrowser:latest
+    image: ghcr.io/xyzroe-as/filebrowser:latest
     networks:
       - filebrowser
     ports:
