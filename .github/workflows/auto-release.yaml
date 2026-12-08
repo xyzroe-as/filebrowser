@@ -6,11 +6,11 @@ name: Auto Version Bump
 # push is what triggers the "release" job in ci.yaml (Docker images + GitHub
 # release via GoReleaser).
 #
-# Note: pushing the tag with the default GITHUB_TOKEN would NOT trigger the
-# tag-triggered workflow (GitHub Actions intentionally does not chain
-# workflows off GITHUB_TOKEN-authored pushes, to avoid infinite loops). A
-# personal access token with "repo" scope must be stored as the GH_PAT
-# repository secret for the release automation to actually fire.
+# Note: a tag pushed with the default GITHUB_TOKEN does NOT trigger the
+# tag-triggered workflow (GitHub does not chain workflows off GITHUB_TOKEN
+# pushes). Therefore the last step dispatches ci.yaml explicitly on the new
+# tag (workflow_dispatch is the documented exception), so no personal access
+# token is required.
 
 on:
   push:
@@ -24,11 +24,12 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-          token: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-node@v6
         with:
           node-version: "24.x"
@@ -50,3 +51,10 @@ jobs:
       - name: Push changes and tags
         if: steps.check.outputs.release == 'true'
         run: git push --follow-tags origin master
+      - name: Dispatch release build for the new tag
+        if: steps.check.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="$(git describe --tags --abbrev=0)"
+          gh workflow run ci.yaml --ref "$TAG"
