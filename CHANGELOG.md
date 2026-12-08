@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.65.1](https://github.com/xyzroe-as/filebrowser/compare/v2.65.0...v2.65.1) (2026-12-08)
+
+### Bug Fixes
+
+* **release:** point links, image names and code owner to xyzroe-as after account transfer ([e266181](https://github.com/xyzroe-as/filebrowser/commit/e266181ed35e8047d18d513f3926fed0f108b383))
+
 ## [2.65.0](https://github.com/xyzroe-as/filebrowser/compare/v2.64.0...v2.65.0) (2026-08-30)
 
 ### Features
